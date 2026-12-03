@@ -1,0 +1,18 @@
+{
+  "name": "echo-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ECHO — Monochrome Editorial Developer & Designer Portfolio",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  }
+}
