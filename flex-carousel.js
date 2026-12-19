@@ -4,52 +4,36 @@ export const photo = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&auto
 
 export const DEFAULT_ITEMS = [
   {
-    src: 'Project Images/Cafe Website.png',
-    alt: 'Cafe Website',
-    title: 'Cafe Website',
-    subtitle: 'Editorial Coffee House Experience',
-    description: 'A full-stack cafe management system with an admin portal for orders, menu, and reservations',
-    link: 'https://mochaandmiso.web.app/'
+    src: 'Project Images/Smart Governance.png',
+    alt: 'Smart Governance',
+    title: 'Smart Governance',
+    subtitle: 'CivicSense · Smart Civic Governance Platform',
+    description: 'A citizen-first municipal grievance portal with a live neighbourhood ward map, department-wise complaint tracking, and a 7-day resolution review loop.',
+    link: 'https://smart-governance-woad.vercel.app/'
   },
   {
-    src: 'Project Images/Design Studio.png',
-    alt: 'Design Studio',
-    title: 'Design Studio',
-    subtitle: 'Creative Agency & Brand Identity',
-    description: 'A bold design studio website built to showcase creative services, brand identity, and digital experiences',
-    link: 'https://echo-design-studio-ex.vercel.app/'
+    src: 'Project Images/Mausam Dashboard.png',
+    alt: 'Mausam Dashboard',
+    title: 'Mausam+',
+    subtitle: 'Personalized Weather Dashboard',
+    description: 'One forecast, four perspectives. Weather intelligence tailored for air quality, outdoor training, event planning, and travel — with an AI assistant for clear decisions.',
+    link: 'https://mausam-personalized-dashboard.vercel.app/'
   },
   {
-    src: 'Project Images/Photographer Portfolio.png',
-    alt: 'Photographer Portfolio',
-    title: 'Photographer Portfolio',
-    subtitle: 'Editorial & Analog Photography',
-    description: 'An analog & editorial photography portfolio showcasing timeless visual stories',
-    link: 'https://julianvance.vercel.app/'
+    src: 'Project Images/Game Matchmaking.png',
+    alt: 'Game Matchmaking',
+    title: 'Vector Pair',
+    subtitle: 'Competitive Matchmaking & Instant Play',
+    description: 'A clean matchmaking engine built for competitive play — skill-tuned lobbies, live arena queues, and fast edge routing for instant matches.',
+    link: 'https://game-matchmaking-8t9k-alpha.vercel.app/'
   },
   {
-    src: 'Project Images/Portfolio Design.png',
-    alt: 'Portfolio Design',
-    title: 'Portfolio Design',
-    subtitle: 'Minimalist Creative Developer Portfolio',
-    description: 'A sleek, high-performance portfolio crafted with modern typography, fluid interactions, and curated creative work.',
-    link: 'https://echooo.web.app/'
-  },
-  {
-    src: 'Project Images/Portfolio Website.png',
-    alt: 'Portfolio Website',
-    title: 'Portfolio Website',
-    subtitle: 'Personal Developer & Designer Portfolio',
-    description: 'A personal portfolio highlighting full-stack engineering, interactive UI components, and modern web craft.',
-    link: 'https://jishnumondal.vercel.app/'
-  },
-  {
-    src: 'Project Images/Sen Cruzo-Client Portfolio.png',
-    alt: 'Sen Cruzo',
-    title: 'Sen Cruzo',
-    subtitle: 'Luxury Architectural & Client Portfolio',
-    description: 'A bespoke editorial portfolio designed for high-profile client presentation, featuring immersive layouts and architectural visual storytelling.',
-    link: 'https://sencruzo.web.app/'
+    src: 'Project Images/Clear Canvas.png',
+    alt: 'Clear Canvas',
+    title: 'Sahaay',
+    subtitle: 'Clear Canvas · Response Network',
+    description: 'A secure multi-role support network connecting victims, police, legal aid, counselors, and admins with separate role-based dashboards and masked identifiers.',
+    link: 'https://remix-of-remix-of-clear-canvas.vercel.app/login'
   }
 ];
 

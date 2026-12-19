@@ -135,12 +135,12 @@ export async function initExperienceSection() {
 
     // 5. Update HUD Phase Title
     if (hudPhase) {
-      if (currentProgress < 0.30) {
-        hudPhase.textContent = "ORIGIN & FOUNDATIONS";
-      } else if (currentProgress < 0.65) {
-        hudPhase.textContent = "SELF-DIRECTED LEARNING";
+      if (currentProgress < 0.22) {
+        hudPhase.textContent = "FOUNDATIONS → REAL-TIME";
+      } else if (currentProgress < 0.70) {
+        hudPhase.textContent = "STAGE 01 · THE FOUNDATION";
       } else {
-        hudPhase.textContent = "FREELANCE / INDEPENDENT";
+        hudPhase.textContent = "STAGE 02 · WHAT I'M BUILDING NOW";
       }
     }
 
@@ -193,7 +193,9 @@ export async function initExperienceSection() {
   jumpButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const p = parseFloat(btn.getAttribute('data-target-progress') || '0');
+      let p = parseFloat(btn.getAttribute('data-target-progress') || '0');
+      // On mobile the first stage panel is 100vw wide, so its centered stop is 0.5.
+      if (window.innerWidth < 768 && p > 0 && p < 0.5) p = 0.5;
       const sectionTop = section.getBoundingClientRect().top + window.scrollY;
       const targetScroll = sectionTop + p * totalDist;
 

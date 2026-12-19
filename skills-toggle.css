@@ -1,0 +1,398 @@
+/* ==========================================================================
+   HERO KINETIC TOGGLE
+   Ported from Dynamic-Portfolio-Website- (toggle switch + kinetic typography)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Anton';
+  src: url('./assets/fonts/Anton-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Hero sizing ---------- */
+
+#home {
+  --primary: #270f03;
+  --secondary: #ffe9cf;
+  --white: #fef8f1;
+}
+
+@media (min-width: 768px) {
+  #home {
+    min-height: calc(100svh - 5.25rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* ---------- Title char splitting (created by JS) ---------- */
+
+.hero-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-char-wrap {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  white-space: pre;
+}
+
+.hero-char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ---------- Reference toggle switch ---------- */
+
+.hero-toggle-wrap {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Reference `.comp.toggle-w` proportions: the switch is centred in a wider
+   (max 24rem) stage so the scribble burst can extend past the switch. */
+.hero-toggle-stack {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 94%;
+  max-width: 24rem;
+}
+
+/* Lightning-like scribble that flashes over the title on hover. */
+.toggle-scribble {
+  position: absolute;
+  top: -205%;
+  left: 50%;
+  z-index: 2;
+  width: 310%;
+  height: auto;
+  transform: translateX(-50%);
+  color: #3875f9;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Paths stay hidden until GSAP flashes them on hover (and before JS loads). */
+.toggle-scribble > g > path {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.toggle-w {
+  position: relative !important;
+  z-index: 100 !important;
+  display: block;
+  width: 18rem;
+  height: 10rem;
+  margin-bottom: 0;
+}
+
+.toggle-slider-shadow {
+  background-color: var(--primary, #270f03);
+  opacity: 0.4;
+  filter: blur(2px);
+  border-radius: 5rem;
+  position: absolute;
+  inset: 0%;
+  transform: translateY(15%);
+  pointer-events: none;
+}
+
+/* High-specificity rule: Tailwind's forms plugin styles [type="checkbox"]
+   with a 1rem × 1rem size, so the real input must be forced to cover the
+   entire switch (like the reference) to stay easy to click/tap. */
+.toggle-w .toggle-html-input[type="checkbox"] {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.toggle-slider {
+  cursor: pointer;
+  pointer-events: none;
+  background-color: #ffe9cf;
+  border: 0.55rem solid #ffe9cf;
+  border-radius: 10rem;
+  padding: 0.5rem;
+  display: flex;
+  position: absolute;
+  inset: 0%;
+  transition: background-color 0.3s ease, border-color 0.3s ease !important;
+}
+
+.toggle-ball {
+  aspect-ratio: 1;
+  pointer-events: none;
+  background-color: #3875f9;
+  border: 0.4rem solid #3875f9;
+  border-radius: 100%;
+  width: 8rem;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  will-change: transform;
+}
+
+/* Keyboard focus ring (the real checkbox is visually hidden) */
+.toggle-html-input:focus-visible + .toggle-slider {
+  outline: 3px solid #3875f9;
+  outline-offset: 6px;
+}
+
+.toggle-w:has(.toggle-html-input:checked) .toggle-html-input:focus-visible + .toggle-slider {
+  outline-color: #00F02A;
+}
+
+/* ON-state: vivid lime green handle with smooth movement */
+[data-css="toggle"]:has(input:checked) .toggle-ball,
+.toggle-w:has(input:checked) .toggle-ball,
+.toggle-html-input:checked + .toggle-slider .toggle-ball {
+  transform: translateX(100%) !important;
+  background-color: #00F02A !important;
+  border-color: #00F02A !important;
+  box-shadow: 0 0 16px rgba(0, 240, 42, 0.8), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-css="toggle"]:has(input:checked) .toggle-slider,
+.toggle-w:has(input:checked) .toggle-slider,
+.toggle-html-input:checked + .toggle-slider {
+  background-color: #111111 !important;
+  border-color: #242424 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ---------- Kinetic Stage & Dark Backdrop ---------- */
+
+.kinetic-hero-stage {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 85 !important;
+  visibility: hidden;
+  opacity: 0;
+  contain: paint;
+  will-change: opacity;
+}
+
+body.kinetic-active {
+  overflow: hidden;
+}
+
+body.kinetic-active .kinetic-hero-stage {
+  pointer-events: auto;
+}
+
+/* Keep the immersive kinetic stage clean: hide the intro replay button while ON */
+body.kinetic-active #echo-intro-replay {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.kinetic-hero-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #080808 !important;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Diagonal Typography Strips Wrapper */
+.kinetic-strips-wrapper {
+  position: absolute;
+  width: 135vw;
+  height: 145vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-12.5deg) translateZ(0);
+  transform-origin: center center;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+
+/* Horizontal Typography Strips */
+.kinetic-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  margin-top: -1.25vw;
+  line-height: 0.95;
+  contain: layout paint;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Staggered Font Sizing across Rows */
+.kinetic-row-0 {
+  font-size: clamp(3.8rem, 11vw, 11rem);
+}
+
+.kinetic-row-1 {
+  font-size: clamp(5.2rem, 15vw, 15.5rem);
+}
+
+.kinetic-row-2 {
+  font-size: clamp(3.6rem, 10vw, 10.5rem);
+}
+
+.kinetic-row-3 {
+  font-size: clamp(5.8rem, 16.5vw, 17.5rem);
+}
+
+.kinetic-row-4 {
+  font-size: clamp(4.2rem, 12vw, 12.5rem);
+}
+
+.kinetic-row-5 {
+  font-size: clamp(5.4rem, 14.5vw, 15rem);
+}
+
+.kinetic-row-6 {
+  font-size: clamp(3.8rem, 11vw, 11rem);
+}
+
+.kinetic-track {
+  display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.kinetic-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Box color matching kinetic hero backdrop (#080808) */
+.k-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #080808;
+  color: #F8F5EE;
+  padding: 0.05em 0.32em;
+  margin: 0 0.13em;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  font-family: 'Anton', Impact, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95em;
+  white-space: nowrap;
+}
+
+/* Floating Visual Elements Between Typography Strips */
+.k-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0.28em;
+  vertical-align: middle;
+  position: relative;
+}
+
+.k-accent-img {
+  height: 0.74em;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.k-accent-video {
+  height: 0.74em;
+  width: 1.15em;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #00F02A;
+  box-shadow: 0 0 20px rgba(0, 240, 42, 0.45);
+}
+
+/* ---------- Responsive toggle sizing (matches reference breakpoints) ---------- */
+
+@media screen and (max-width: 767px) {
+  /* The reference hides the scribble burst on small screens. */
+  .toggle-scribble {
+    display: none;
+  }
+
+  .toggle-w {
+    width: 10rem;
+    height: 5rem;
+  }
+
+  .toggle-slider {
+    border-width: 0.2rem;
+    align-items: center;
+  }
+
+  .toggle-ball {
+    border-width: 0.2rem;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .toggle-html-input:focus-visible + .toggle-slider {
+    outline-offset: 4px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .toggle-w {
+    width: 9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-track,
+  .kinetic-row,
+  .k-accent {
+    animation: none !important;
+  }
+}

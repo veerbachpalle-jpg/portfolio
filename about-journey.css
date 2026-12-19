@@ -1,0 +1,442 @@
+/* ==========================================================================
+   ABOUT ME — ported from Dynamic-Portfolio-Website- "MY JOURNEY" section
+   (Career Chronicle sky zoom + interactive winding-road roadmap)
+   ========================================================================== */
+
+.about-journey-sec {
+  --j-yellow: #ffe600;
+  --j-black: #000000;
+  --j-card-bg: #fffdfa;
+  --j-pink: #ff5277;
+  --j-green: #22c55e;
+  --j-blue: #38bdf8;
+  position: relative !important;
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: 750svh !important;
+  min-height: 0;
+  padding: 0 !important;
+  background: #ffe9cf;
+}
+
+.about-journey-sec .sticky-w {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100svh !important;
+  position: sticky !important;
+  top: 0 !important;
+  overflow: hidden !important;
+  background: #ffe9cf;
+}
+
+.about-journey-sec .comp {
+  display: flex;
+  flex-flow: column;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.about-journey-sec .font-c {
+  font-family: 'Anton', Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.about-journey-sec .font-c.size-screen,
+.about-journey-sec .font-c.size-screen.overflow-cut {
+  font-size: 17vw;
+  line-height: 1em;
+  color: #270f03;
+}
+
+.about-journey-sec .layer {
+  z-index: 0;
+  pointer-events: none;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.about-journey-sec .layer:not(.flex-b) {
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100svh !important;
+}
+
+.about-journey-sec .sky-scroller {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100svh !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+  overflow: clip;
+  pointer-events: auto;
+}
+
+.about-journey-sec .img-sky {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Journey Stage Overlay ---------- */
+
+.about-journey-sec .journey-stage-wrap {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
+  visibility: hidden;
+  opacity: 0;
+  overflow: hidden !important;
+}
+
+.about-journey-sec .journey-stage-inner {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 1920px !important;
+  max-height: 1080px !important;
+  margin: 0 auto !important;
+}
+
+/* SVG Road Canvas */
+.about-journey-sec .journey-svg-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+/* Cards Layer */
+.about-journey-sec .journey-cards-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 12 !important;
+  pointer-events: none !important;
+}
+
+/* Individual Milestone Container */
+.about-journey-sec .j-milestone {
+  position: absolute !important;
+  pointer-events: auto !important;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.12));
+  transition: filter 0.25s ease;
+}
+
+.about-journey-sec .j-milestone:hover {
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.18));
+  z-index: 35 !important;
+}
+
+/* Card Styling */
+.about-journey-sec .j-card {
+  background: var(--j-card-bg) !important;
+  border: 3.5px solid #000000 !important;
+  border-radius: 14px !important;
+  box-shadow: 4px 4px 0px #000000 !important;
+  padding: 0.65rem 0.95rem !important;
+  color: #000000 !important;
+  font-size: clamp(0.72rem, 0.88vw, 0.94rem) !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.about-journey-sec .j-milestone:hover .j-card {
+  transform: translateY(-2px);
+}
+
+.about-journey-sec .j-card-title {
+  font-size: clamp(0.74rem, 0.88vw, 0.98rem);
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  margin-bottom: 0.28rem;
+}
+
+/* Keep the start-sign caption compact so it never crowds the house card. */
+.about-journey-sec #m1-beginning > div {
+  max-width: 150px;
+}
+
+/* Medium desktop / small laptop: scale the roadmap cards down uniformly. */
+@media (max-width: 1300px) and (min-width: 960px) {
+  .about-journey-sec .journey-cards-layer {
+    zoom: 0.75;
+  }
+}
+
+/* Mobile: stack the milestones into a scrollable column over the sky. */
+@media (max-width: 959px) {
+  .about-journey-sec .journey-svg-canvas {
+    display: none !important;
+  }
+
+  .about-journey-sec .journey-cards-layer {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    padding: 168px 16px 28px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    pointer-events: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  .about-journey-sec .j-milestone {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+  }
+
+  .about-journey-sec .j-milestone > div {
+    max-width: 100% !important;
+    width: 100%;
+  }
+
+  .about-journey-sec .j-milestone .j-card {
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .about-journey-sec #m1-beginning > div {
+    max-width: 190px !important;
+  }
+
+  .about-journey-sec #m9-airplane {
+    display: none !important;
+  }
+
+  .about-journey-sec .title-my {
+    font-size: 1.35rem !important;
+  }
+
+  .about-journey-sec .title-journey {
+    font-size: 2.2rem !important;
+  }
+
+  .about-journey-sec .j-card {
+    font-size: 0.84rem !important;
+  }
+
+  .about-journey-sec .j-list li {
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Badges */
+.about-journey-sec .j-badge-yellow {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: var(--j-yellow) !important;
+  color: #000000 !important;
+  font-weight: 950 !important;
+  font-size: clamp(0.85rem, 1.1vw, 1.25rem) !important;
+  letter-spacing: -0.01em !important;
+  text-transform: uppercase !important;
+  padding: 0.25rem 0.8rem !important;
+  border: 3px solid #000000 !important;
+  border-radius: 8px !important;
+  box-shadow: 3px 3px 0px #000000 !important;
+  white-space: nowrap !important;
+}
+
+.about-journey-sec .j-badge-pink {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: var(--j-pink) !important;
+  color: #ffffff !important;
+  font-weight: 850 !important;
+  font-size: clamp(0.72rem, 0.88vw, 0.98rem) !important;
+  padding: 0.2rem 0.65rem !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 9999px !important;
+  box-shadow: 2.5px 2.5px 0px #000000 !important;
+  white-space: nowrap !important;
+}
+
+.about-journey-sec .j-badge-white {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  font-weight: 750 !important;
+  font-size: clamp(0.7rem, 0.84vw, 0.92rem) !important;
+  padding: 0.18rem 0.55rem !important;
+  border: 2.5px solid #000000 !important;
+  border-radius: 6px !important;
+  box-shadow: 2px 2px 0px #000000 !important;
+  white-space: nowrap !important;
+}
+
+/* Title Banner (Top Left) */
+.about-journey-sec .journey-title-banner {
+  position: absolute !important;
+  left: 3.2% !important;
+  top: 3.5% !important;
+  z-index: 25 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  transform: rotate(-3deg);
+  filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.85));
+  pointer-events: auto !important;
+}
+
+.about-journey-sec .title-my {
+  background: var(--j-yellow) !important;
+  color: #000000 !important;
+  font-weight: 950 !important;
+  font-size: clamp(1.6rem, 2.4vw, 2.9rem) !important;
+  line-height: 0.9 !important;
+  padding: 0.4rem 1rem 0.25rem !important;
+  border: 4px solid #000000 !important;
+  border-radius: 8px !important;
+  margin-bottom: -8px !important;
+  margin-left: 14px !important;
+  z-index: 2 !important;
+  box-shadow: 3px 3px 0px #000000 !important;
+}
+
+.about-journey-sec .title-journey {
+  background: #ffffff !important;
+  color: #000000 !important;
+  font-weight: 950 !important;
+  font-size: clamp(2.6rem, 4.6vw, 5.5rem) !important;
+  line-height: 0.95 !important;
+  padding: 0.45rem 1.5rem 0.55rem !important;
+  border: 4px solid #000000 !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  position: relative !important;
+  box-shadow: 4px 4px 0px #000000 !important;
+}
+
+.about-journey-sec .title-journey::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -11px;
+  height: 11px;
+  background: var(--j-pink);
+  border: 4px solid #000000;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  z-index: -1;
+}
+
+/* Sticker Illustrations */
+.about-journey-sec .sticker-illus {
+  filter: drop-shadow(0 0 0 3.5px #ffffff) drop-shadow(2.5px 3.5px 0px #000000);
+  display: block !important;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.about-journey-sec .j-milestone:hover .sticker-illus {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* Lists */
+.about-journey-sec .j-list {
+  list-style: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.32rem !important;
+  margin-top: 0.35rem !important;
+  padding-left: 0 !important;
+}
+
+.about-journey-sec .j-list li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.45rem !important;
+  color: #111111 !important;
+  font-size: clamp(0.72rem, 0.84vw, 0.94rem) !important;
+  font-weight: 600 !important;
+}
+
+.about-journey-sec .j-list li::before {
+  content: "•";
+  font-size: 1.2em;
+  color: #000000;
+  line-height: 1;
+}
+
+.about-journey-sec .j-list.checks li::before {
+  content: "";
+  display: none;
+}
+
+.about-journey-sec .check-box {
+  width: 17px !important;
+  height: 17px !important;
+  background: var(--j-yellow) !important;
+  border: 2px solid #000000 !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  margin-top: 1px !important;
+  font-size: 11px !important;
+  font-weight: 950 !important;
+  color: #000000 !important;
+}
+
+.about-journey-sec .check-box.green {
+  background: #22c55e !important;
+  color: #ffffff !important;
+}
+
+.about-journey-sec .check-box.dark {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Animated pulse glow on moving indicator */
+.about-journey-sec .road-indicator-glow {
+  animation: pulseGlow 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  0% {
+    r: 16;
+    opacity: 0.35;
+  }
+  100% {
+    r: 24;
+    opacity: 0.8;
+  }
+}
