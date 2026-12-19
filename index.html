@@ -6,8 +6,8 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Jishnu Mondal — Portfolio</title>
-  <meta name="description" content="Portfolio of Jishnu Mondal, a talented freelance designer & developer specializing in UI/UX, Web Design, Landing Pages, Figma, and Webflow.">
+  <title>Veer Bachpalle — Portfolio</title>
+  <meta name="description" content="Portfolio of Veer Bachpalle, a developer and designer specializing in web development and UI/UX.">
   
   <!-- Tailwind CSS v3 with Plugins -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -95,6 +95,7 @@
       <a id="nav-about" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#about">ABOUT ME</a>
       <a id="nav-experience" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#experience">EXPERIENCE</a>
       <a id="nav-projects" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">PROJECTS</a>
+      <a id="nav-cv" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#cv">CV</a>
     </nav>
 
     <!-- Right Social & Menu Links -->
@@ -141,11 +142,12 @@
           <a onclick="toggleMobileMenu()" href="#about" class="py-2 border-b border-neutral-100 hover:text-neutral-500">ABOUT ME</a>
           <a onclick="toggleMobileMenu()" href="#experience" class="py-2 border-b border-neutral-100 hover:text-neutral-500">EXPERIENCE</a>
           <a onclick="toggleMobileMenu()" href="#projects" class="py-2 border-b border-neutral-100 hover:text-neutral-500">PROJECTS</a>
+          <a onclick="toggleMobileMenu()" href="#cv" class="py-2 border-b border-neutral-100 hover:text-neutral-500">CV</a>
           <a onclick="toggleMobileMenu(); openContactModal();" href="javascript:void(0)" class="py-2 text-black hover:underline">CONTACT</a>
         </nav>
       </div>
       <div class="pt-6 border-t border-neutral-200">
-        <p class="text-xs uppercase tracking-widest text-neutral-400 mb-3">JISHNU MONDAL</p>
+        <p class="text-xs uppercase tracking-widest text-neutral-400 mb-3">VEER BACHPALLE</p>
         <p class="text-xs text-neutral-600">Freelance Designer & Developer</p>
       </div>
     </div>
@@ -788,6 +790,26 @@
   </section>
   <!-- END: Featured Project Section -->
 
+  <!-- BEGIN: CV Section -->
+  <section id="cv" class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="cv-section">
+    <div class="rounded-3xl border border-neutral-200 bg-[#EFEFEF] p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <div>
+        <span class="block text-[11px] font-bold tracking-[0.2em] uppercase text-neutral-500 mb-2">Resume</span>
+        <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">MY CV</h2>
+        <p class="mt-3 max-w-lg text-sm leading-relaxed text-neutral-600">
+          View my resume for my experience, skills, and education.
+        </p>
+      </div>
+      <a href="https://drive.google.com/file/d/1XDHVqf1cNVfUTggZmQ4wYouTydkwk90o/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-2 self-start md:self-auto px-7 py-3 rounded-full bg-black text-white text-xs font-bold tracking-widest uppercase hover:bg-neutral-800 transition">
+        VIEW CV
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+  <!-- END: CV Section -->
+
   <!-- BEGIN: Contact / Let's Talk Footer -->
   <footer class="w-full bg-[#0D0D0D] text-white pt-20 pb-12 mt-12" data-purpose="footer-section" id="contact">
     <div class="max-w-[1400px] mx-auto px-6 md:px-14 flex flex-col items-center">
@@ -1252,7 +1274,8 @@
         'home': document.getElementById('nav-home'),
         'about': document.getElementById('nav-about'),
         'experience': document.getElementById('nav-experience'),
-        'projects': document.getElementById('nav-projects')
+        'projects': document.getElementById('nav-projects'),
+        'cv': document.getElementById('nav-cv')
       };
 
       const observer = new IntersectionObserver((entries) => {
